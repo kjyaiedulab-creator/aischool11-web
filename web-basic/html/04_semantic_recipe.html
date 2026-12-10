@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나만의 레시피북</title>
+    <style>
+      /* 레시피북 디자인: CSS는 다음 단원에서 배웁니다. 이 부분은 수정하지 않습니다. */
+      body {
+        margin: 0;
+        font-family: "Malgun Gothic", sans-serif;
+        background-color: #fff8f0;
+        color: #333;
+      }
+
+      /* 머리말 */
+      .top {
+        background-color: #ff7043;
+        color: #fff;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .top h1 {
+        margin: 0 0 8px;
+        font-size: 2.2em;
+      }
+      .top p {
+        margin: 0;
+      }
+
+      /* 메뉴 */
+      .menu {
+        background-color: #fff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .menu a {
+        padding: 8px 18px;
+        border-radius: 20px;
+        color: #ff7043;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .menu a:hover {
+        background-color: #ff7043;
+        color: #fff;
+      }
+
+      /* 본문과 부가 정보를 옆으로 나란히 배치 */
+      .layout {
+        max-width: 960px;
+        margin: 30px auto;
+        padding: 0 20px;
+        display: flex;
+        gap: 24px;
+      }
+      .content {
+        flex: 3;
+      }
+      .side {
+        flex: 1;
+        align-self: flex-start;
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      /* 추천 레시피 구획 */
+      .recommend h2 {
+        margin-top: 0;
+        color: #e64a19;
+        border-bottom: 2px solid #ffccbc;
+        padding-bottom: 8px;
+      }
+
+      /* 레시피 카드 */
+      .card {
+        background-color: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card-body {
+        padding: 16px 20px;
+      }
+      .card-body h3 {
+        margin: 0 0 8px;
+      }
+      .card-body p {
+        margin: 0;
+        color: #666;
+      }
+
+      /* 부가 정보 */
+      .side h2 {
+        margin-top: 0;
+        font-size: 1.1em;
+        color: #e64a19;
+      }
+      .side ol {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.9;
+      }
+
+      /* 맺음말 */
+      .bottom {
+        text-align: center;
+        padding: 24px;
+        color: #999;
+        font-size: 0.9em;
+        border-top: 1px solid #ffe0cc;
+      }
+
+      /* 좁은 화면에서는 위아래로 쌓기 */
+      @media (max-width: 700px) {
+        .layout {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 사이트 제목과 소개가 들어가는 머리말 -->
+    <header class="top">
+      <h1>나만의 레시피북</h1>
+      <p>오늘 뭐 먹지? 내가 모은 레시피 모음</p>
+    </header>
+
+    <!-- 페이지 이동 메뉴 모음 -->
+    <nav class="menu">
+      <a href="#">홈</a>
+      <a href="#">전체 레시피</a>
+      <a href="#">찜한 레시피</a>
+    </nav>
+
+    <!-- 핵심 콘텐츠와 부가 정보를 옆으로 나란히 놓으려고 묶은 상자 -->
+    <div class="layout">
+      <!-- 페이지의 핵심 콘텐츠 -->
+      <div class="content">
+        <!-- 주제별로 묶은 구획 (오늘의 추천 레시피) -->
+        <div class="recommend">
+          <h2>오늘의 추천 레시피</h2>
+
+          <!-- 독립적인 레시피 하나 -->
+          <article class="card">
+            <img
+              src="https://picsum.photos/seed/recipe1/600/300"
+              alt="김치볶음밥 사진"
+            />
+            <!-- 글자 영역에 여백을 주려고 묶은 상자 -->
+            <div class="card-body">
+              <h3>김치볶음밥</h3>
+              <p>10분 만에 완성하는 한 그릇 요리!</p>
+            </div>
+          </article>
+
+          <!-- 독립적인 레시피 하나 -->
+          <article class="card">
+            <img
+              src="https://picsum.photos/seed/recipe2/600/300"
+              alt="계란말이 사진"
+            />
+            <!-- 글자 영역에 여백을 주려고 묶은 상자 -->
+            <div class="card-body">
+              <h3>계란말이</h3>
+              <p>도시락 반찬으로 딱 좋은 기본 메뉴</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 본문 옆에 곁들이는 부가 정보 -->
+      <aside class="side">
+        <h2>인기 레시피</h2>
+        <ol>
+          <li>김치찌개</li>
+          <li>된장찌개</li>
+          <li>제육볶음</li>
+        </ol>
+      </aside>
+    </div>
+
+    <!-- 저작권·연락처가 들어가는 맺음말 -->
+    <footer class="bottom">
+      <p>&copy; 2026 나만의 레시피북</p>
+    </footer>
+  </body>
+</html>
